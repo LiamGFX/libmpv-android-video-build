@@ -228,6 +228,10 @@ cpuflags=
 	--enable-filter=anull \
 	--enable-filter=aresample \
 	--enable-filter=aformat \
+	--enable-filter=join \
+	--enable-filter=acrossover \
+	--enable-filter=null \
+	--enable-filter=surround \
 	\
 	--enable-protocol=async \
 	--enable-protocol=cache \
