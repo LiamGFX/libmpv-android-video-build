@@ -18,6 +18,8 @@ v_mpv=b0841e8c4d156b8403dc1876c4cbd9011eb583f3
 v_libogg=1.3.5
 v_libvorbis=1.3.7
 v_libvpx=1.13
+# mpv 0.42.0 needs libplacebo 7.387.0 or newer (no longer optional).
+v_libplacebo=7.387.0
 
 
 ## Dependency tree
@@ -37,8 +39,9 @@ dep_harfbuzz=()
 dep_libass=(freetype fribidi harfbuzz)
 dep_lua=()
 dep_shaderc=()
+dep_libplacebo=()
 if [ -n "${ENCODERS_GPL+x}" ]; then
-	dep_mpv=(ffmpeg libass fftools_ffi)
+	dep_mpv=(ffmpeg libass libplacebo fftools_ffi)
 else
-	dep_mpv=(ffmpeg libass)
+	dep_mpv=(ffmpeg libass libplacebo)
 fi

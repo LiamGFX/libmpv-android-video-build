@@ -42,6 +42,10 @@ mkdir -p deps && cd deps
 # libass
 [ ! -d libass ] && git clone --depth 1 --branch $v_libass https://github.com/libass/libass.git libass
 
+# libplacebo (with its git submodules: glad, jinja, markupsafe, fast_float,
+# Vulkan-Headers, all needed at build time only)
+[ ! -d libplacebo ] && git clone --depth 1 --recursive --shallow-submodules --branch v$v_libplacebo https://code.videolan.org/videolan/libplacebo.git libplacebo
+
 # shaderc
 mkdir -p shaderc
 cat >shaderc/README <<'HEREDOC'
