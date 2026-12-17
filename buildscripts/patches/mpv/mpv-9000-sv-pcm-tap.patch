@@ -1,17 +1,3 @@
-From f57f64cc01a4d216690b52aa539ff87c00b832db Mon Sep 17 00:00:00 2001
-From: SuperViewer <noreply@superviewer.invalid>
-Date: Mon, 23 Nov 2026 07:25:09 +0000
-Subject: [PATCH] audio/out: add SuperViewer PCM tap for the visualizer
-
----
- audio/out/ao.c         |   3 +
- audio/out/sv_pcm_tap.c | 214 +++++++++++++++++++++++++++++++++++++++++
- audio/out/sv_pcm_tap.h |  21 +++++
- meson.build            |   1 +
- 4 files changed, 239 insertions(+)
- create mode 100644 audio/out/sv_pcm_tap.c
- create mode 100644 audio/out/sv_pcm_tap.h
-
 diff --git a/audio/out/ao.c b/audio/out/ao.c
 index 4e5e9e3..36f6fce 100644
 --- a/audio/out/ao.c
@@ -281,7 +267,7 @@ index 0000000..66d7f1b
 +
 +#endif
 diff --git a/meson.build b/meson.build
-index 656d156..9bb33e2 100644
+index b15f310..d03fee6 100644
 --- a/meson.build
 +++ b/meson.build
 @@ -73,6 +73,7 @@ sources = files(
@@ -292,6 +278,3 @@ index 656d156..9bb33e2 100644
      'audio/out/ao_lavc.c',
      'audio/out/ao_null.c',
      'audio/out/ao_pcm.c',
--- 
-2.43.0
-
