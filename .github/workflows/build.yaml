@@ -48,11 +48,10 @@ jobs:
         run: |
           sudo chmod +x bundle_full.sh
           ./bundle_full.sh
-      - name: Bundle (encoders-gpl)
-        working-directory: ./buildscripts
-        run: |
-          sudo chmod +x bundle_encoders-gpl.sh
-          ./bundle_encoders-gpl.sh
+      # SuperViewer: no encoders-gpl bundle. Its fftools-ffi (moffatman, a
+      # FFmpeg 6 fftools copy with no newer upstream) doesn't build against
+      # FFmpeg 9 (AVCodec.pix_fmts and others removed), and the app only uses
+      # the default flavor. libmpv-darwin-build dropped it the same way.
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
