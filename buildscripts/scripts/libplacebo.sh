@@ -40,3 +40,17 @@ meson setup $build --cross-file "$prefix_dir"/crossfile.txt \
 
 ninja -C $build -j$cores
 DESTDIR="$prefix_dir" ninja -C $build install
+
+# Part of libplacebo is C++, but its libplacebo.pc doesn't say it needs the
+# C++ runtime. Linked statically into mpv's libmpv.so, that left __cxa_* and
+# __gxx_personality_v0 unresolved and libc++_shared.so missing from libmpv's
+# NEEDED list, so Android refused to load libmpv ("cannot locate symbol
+# __gxx_personality_v0", v0.0.7-sv2). mpv links with --prefer-static, which
+# reads Libs.private, so the runtime goes there. The app ships
+# libc++_shared.so already (ANDROID_STL=c++_shared).
+pc="$prefix_dir"/lib/pkgconfig/libplacebo.pc
+if grep -q '^Libs.private:' "$pc"; then
+	sed -i '/^Libs.private:/ s/$/ -lc++_shared/' "$pc"
+else
+	echo 'Libs.private: -lc++_shared' >>"$pc"
+fi
